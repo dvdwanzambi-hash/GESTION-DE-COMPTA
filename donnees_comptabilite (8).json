@@ -1,0 +1,702 @@
+{
+  "WANZAMBI": {
+    "mdp": "050505",
+    "dossiers": {
+      "WANZAMBI": {
+        "mdp": "050505",
+        "recettes": [
+          {
+            "date": "2025-08-18",
+            "lib": "transport",
+            "montant": 500000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-08-18",
+            "lib": "TRABS",
+            "montant": 400,
+            "devise": "USD",
+            "taux": 1
+          }
+        ],
+        "depenses": [
+          {
+            "date": "2025-08-18",
+            "lib": "Voyage",
+            "montant": 5000,
+            "devise": "CDF",
+            "taux": 1
+          }
+        ]
+      }
+    }
+  },
+  "TRANSCONTINENTAL": {
+    "mdp": "050505",
+    "dossiers": {
+      "TRANSCONTINENTAL": {
+        "mdp": "050505",
+        "recettes": [],
+        "depenses": [
+          {
+            "date": "2024-09-25",
+            "lib": "Acompte 10$% souscription maison basse 92m² clé en main (36934) PEAGE/ Reçu n°325/ LUXOS RDC CONSTRUCTION",
+            "montant": 6762,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2024-09-25",
+            "lib": "mensualité pour terrain 25/20 (36934 & 36933) pour septembre et octobre 2024 peage/ RECU N°3535/ LUXOS RDC CONSTRUCTION",
+            "montant": 540,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2024-09-25",
+            "lib": "mensualité pour terrain 30/30 (36822 & 36823) pour Septembre et Octobre 2024 peage/ RECU N°3536/ LUXOS RDC CONSTRUCTION",
+            "montant": 960,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2024-09-25",
+            "lib": "mensualité maison 2180$ (nov, dec, janv); mensualité terrains 20/25; 540$; mensualité terrains 30/30 960$/ DECHARGE N°4/ LUXOS RDC CONSTRUCTION Agent CHAIMEN BEN ASSEN",
+            "montant": 3680,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2024-09-25",
+            "lib": "mensualité terrains + maison; concession peage mois de mars/ DECHARGE N°10/ LUXOS RDC Agent CHAIMEN BEN ASSEN",
+            "montant": 1500,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2024-09-25",
+            "lib": "mensualité terrains + maison péage/ DECHARGE N°06/ LUXOS RDC Agent CHAIMEN BEN ASSEN",
+            "montant": 2225,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2024-11-30",
+            "lib": "Acompte Octobre 2024 pour une maison de 92m² clé en main (36934). Peage/ RECU N°1940/ LUXOS RDC CONSTRUCTION",
+            "montant": 720,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-01-07",
+            "lib": "mensualité pour terrain 25/20 (36934 & 36933) pour novembre et décembre 2024 peage/ RECU N°1947/ LUXOS RDC ",
+            "montant": 960,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-01-07",
+            "lib": "Acompte Octobre 2024 pour une maison de 92m² clé en main (36934). Peage/ RECU N°1948/ LUXOS RDC ",
+            "montant": 540,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-01-07",
+            "lib": "complémént Otobre 2024, plus mensualité novembre 2024 et janvier 2025, plus Acompte février 2025 pour une maison clé en main 92m² (36734). PEAGE/ RECU N°4084/ LUXOS RDC CONSTRUCTION",
+            "montant": 2180,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-02-12",
+            "lib": "mensualité MB CEM 92m² (36934) pour Février 2025 peage/ RECU N°648/ LUXOS RDC CONSTRUCTION",
+            "montant": 725,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-02-12",
+            "lib": "mensualité pour terrain 25/20 (36934 & 36933) pour janvier et février 2025/ RECU N°3826/ LUXOS RDC CONSTRUCTION",
+            "montant": 540,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-02-12",
+            "lib": "mensualité pour terrain 30/30 (36822 & 36823) pour  janvier et février 2025/ RECU N°3825/ LUXOS RDC ",
+            "montant": 960,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-04-01",
+            "lib": "complémént mars 2025 pour acompte Avril 2025 pour une maison basse CEM (36734). PEAGE/ RECU N°916/ LUXOS RDC CONSTRUCTION",
+            "montant": 730,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-04-01",
+            "lib": "mensualité pour terrain 25/20 (36934 & 36933) pour mars 2025/ RECU N°16062/ LUXOS RDC ",
+            "montant": 270,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-04-01",
+            "lib": "mensualité pour terrain 30/30 (36822 & 36823) pour Mai 2025 peage/ RECU N°16061/ LUXOS RDC ",
+            "montant": 480,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-04-01",
+            "lib": "mensualité terrains + maison; concession peage/ DECHARGE N°12/ LUXOS RDC Agent CHAIMEN BEN ASSEN",
+            "montant": 1495,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-04-30",
+            "lib": "mensualité pour terrain 30/30 (36822 & 36823) pour Avril 2025 peage/ RECU N°16141/ LUXOS RDC",
+            "montant": 480,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-04-30",
+            "lib": "mensualité pour terrain 25/20 (36934 & 36933) pour Avril 2025 peage/ RECU N°15761/ LUXOS RDC",
+            "montant": 270,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-04-30",
+            "lib": "mensualité MB CEM 92m² (36934) pour Avril 2025 peage/ RECU N°15760/ LUXOS RDC",
+            "montant": 750,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-04-30",
+            "lib": "paiement 30/30, 25/20, maison peage + 150 bornage et terrain zoé/ DECHARGE N°17/ LUXOS RDC Agent CHAIMEN BEN ASSEN",
+            "montant": 1625,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-06-06",
+            "lib": "mensualité pour terrain 25/20 (36934 & 36933) pour mai 2025 PEAGE/ RECU N°16789/ LUXOS RDC",
+            "montant": 270,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-06-06",
+            "lib": "mensualité pour terrain 30/30 (36822 & 36823) pour  mai 2025 PEAGE/ RECU N°16790/ LUXOS RDC",
+            "montant": 480,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-06-06",
+            "lib": "complémént Mai 2025, plus Acompte juin 2025 et janvier 2025, plus Acompte juin 2025 pour une maison basse clé en main 92m² (36734). PEAGE/ RECU N°15941/ LUXOS RDC",
+            "montant": 725,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-06-06",
+            "lib": "Frais de boignage plus pancarte pour un terrain 25/20 (36825)/ RECU N°1832/ LUXOS RDC",
+            "montant": 150,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-06-06",
+            "lib": "Achat 4 terrains 25/20 concession Azur luxos green/ DECHARGE N°22/ LUXOS RDC Agent CHAIMEN BEN ASSEN",
+            "montant": 1200,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2024-04-29",
+            "lib": "mensualité pour terrain 25/20 (36934 & 36933) pour Avril 2024 PEAGE// RECU N°13156/ LUXOS RDC",
+            "montant": 270,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2024-04-29",
+            "lib": "mensualité pour terrain 30/30 (36822 & 36823) pour Avril 2024 PEAGE/ RECU N°13157/ LUXOS RDC",
+            "montant": 480,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2024-05-24",
+            "lib": "mensualité pour 2 terrain 25/20 (36934 & 36933) pour mois de mai et juin PEAGE/ RECU N°14724/ LUXOS RDC",
+            "montant": 540,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2024-05-24",
+            "lib": "mensualité pour 2 terrain 30/30 (36822 & 36823) pour mois de mai plus acompte juin 2024 PEAGE/ RECU N°14725/ LUXOS RDC",
+            "montant": 920,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2024-05-28",
+            "lib": "complement juin 2024 pour 2terrains (36822 & 36823) PEAGE/ RECU N°14352/ LUXOS RDC",
+            "montant": 40,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-06-11",
+            "lib": "Souscription 4 terrains 20/25 green AZUR / RECU N°00068/ LUXOS RDC CONSTRUCTION",
+            "montant": 1200,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-09",
+            "lib": "mensualité MB CEM 92m² (36934) pour Juin 2025 peage / RECU N°16014/ LUXOS RDC CONSTRUCTION",
+            "montant": 700,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-09",
+            "lib": "mensualité pour 4 terrains 25/20 (48583, 48585, 48518, 48520) pour Juillet 2025 peage / RECU N°16860/ LUXOS RDC CONSTRUCTION",
+            "montant": 1200,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-09",
+            "lib": "Solde 2 terrains 25/20 (36934 et 36933)  peage / RECU N°16863/ LUXOS RDC CONSTRUCTION",
+            "montant": 1620,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-09",
+            "lib": "Solde 2 terrains 30/30 (36822 et 36823)  peage / RECU N°16862/ LUXOS RDC ",
+            "montant": 2880,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-30",
+            "lib": "mensualité pour 4 terrains 25/20 (48583, 48585, 48518, 48520) pour Août 2025 peage plus acompte septembre 2025 AZUR / RECU N°17658/ LUXOS RDC ",
+            "montant": 1285,
+            "devise": "USD",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-30",
+            "lib": "complément juillet 2025 pour MB CEM 92m² (36924). PEAGE   / RECU N°1043/ LUXOS RDC ",
+            "montant": 715,
+            "devise": "USD",
+            "taux": 1
+          }
+        ]
+      }
+    }
+  },
+  "CLEAN SEC": {
+    "mdp": "050505",
+    "dossiers": {
+      "CLEAN SEC JUIN": {
+        "mdp": "050505",
+        "recettes": [
+          {
+            "date": "2025-07-01",
+            "lib": "shift 1/MIMOSAS",
+            "montant": 1008800,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-01",
+            "lib": "shift 2/ MIMOSAS",
+            "montant": 431800,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-02",
+            "lib": "shift 1/ MIMOSAS",
+            "montant": 644200,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-02",
+            "lib": "shift 2/ MIMOSAS",
+            "montant": 711100,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-03",
+            "lib": "shift 1/ MIMOSAS",
+            "montant": 774200,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-03",
+            "lib": "shift 2/ MIMOSAS",
+            "montant": 190500,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-04",
+            "lib": "shift 1/ MIMOSAS",
+            "montant": 462100,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-04",
+            "lib": "shift 2/ MIMOSAS",
+            "montant": 348100,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-05",
+            "lib": "shift 1/ MIMOSAS",
+            "montant": 1826700,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-05",
+            "lib": "shift 2/ MIMOSAS",
+            "montant": 434100,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-07",
+            "lib": "shift 1/ MIMOSAS",
+            "montant": 881950,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-07",
+            "lib": "shift 2/ MIMOSAS",
+            "montant": 342000,
+            "devise": "CDF",
+            "taux": 1
+          }
+        ],
+        "depenses": [
+          {
+            "date": "2025-07-01",
+            "lib": "transport",
+            "montant": 49000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-01",
+            "lib": "Achat Eau",
+            "montant": 8000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-01",
+            "lib": "course banque",
+            "montant": 10000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-01",
+            "lib": "course météo ",
+            "montant": 8000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-01",
+            "lib": "transport mr gédéon ",
+            "montant": 7000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-01",
+            "lib": "fermeture ",
+            "montant": 5000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-02",
+            "lib": "transport agents ",
+            "montant": 44000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-02",
+            "lib": "Dépôt express macampagne",
+            "montant": 5000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-02",
+            "lib": "fermeture",
+            "montant": 5000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-03",
+            "lib": "transport agents",
+            "montant": 49000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-03",
+            "lib": "mr gédéon ",
+            "montant": 7000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-03",
+            "lib": "modification de la tenue de mr josué",
+            "montant": 15000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-03",
+            "lib": "vidange poubelle",
+            "montant": 7000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-03",
+            "lib": "salaire",
+            "montant": 56000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-03",
+            "lib": "fermeture",
+            "montant": 5000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-03",
+            "lib": "transport mr gédéeon ",
+            "montant": 7000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-04",
+            "lib": "achat eau ",
+            "montant": 8000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-04",
+            "lib": "transport agents",
+            "montant": 8000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-04",
+            "lib": "course météo retrait",
+            "montant": 8000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-04",
+            "lib": "solde ministère de l'économie ",
+            "montant": 283000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-04",
+            "lib": "transport agents",
+            "montant": 33000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-04",
+            "lib": "achat clés pour papa gaby",
+            "montant": 5000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-04",
+            "lib": "transport papa gaby ",
+            "montant": 7000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-04",
+            "lib": "course ma campagne",
+            "montant": 10000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-05",
+            "lib": "transport agents",
+            "montant": 41000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-05",
+            "lib": "deplacement vêtements",
+            "montant": 23000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-05",
+            "lib": "achat eau",
+            "montant": 8000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-05",
+            "lib": "achat stock",
+            "montant": 353750,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-05",
+            "lib": "assistance electricité",
+            "montant": 15000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-05",
+            "lib": "course retrait vêtements",
+            "montant": 22000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-05",
+            "lib": "heures supplémentaire",
+            "montant": 15000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-05",
+            "lib": "fermeture porte",
+            "montant": 5000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-05",
+            "lib": "achat stock",
+            "montant": 136650,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-07",
+            "lib": "vidange poubelle",
+            "montant": 8000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-07",
+            "lib": "course météo retrait savon en poudre",
+            "montant": 8000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-07",
+            "lib": "ajout achat cintres et rouleaux",
+            "montant": 67850,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-07",
+            "lib": "transport mr rhunick",
+            "montant": 15000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-07",
+            "lib": "course banque",
+            "montant": 7000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-07",
+            "lib": "transport papa gaby",
+            "montant": 8000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-07",
+            "lib": "main d'oeuvre table 1",
+            "montant": 42000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-07",
+            "lib": "transport agents",
+            "montant": 49000,
+            "devise": "CDF",
+            "taux": 1
+          },
+          {
+            "date": "2025-07-07",
+            "lib": "fermeture porte",
+            "montant": 5000,
+            "devise": "CDF",
+            "taux": 1
+          }
+        ]
+      }
+    }
+  }
+}
