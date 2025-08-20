@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Comptabilité Multi-Dossiers Avancée</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+body { font-family: Arial, sans-serif; background: #f0f2f5; margin: 20px; }
+button { padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; background-color: #4CAF50; color: #fff; cursor: pointer; }
+button:hover { background-color: #45a049; }
+.modal { display: none; position: fixed; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.5); }
+.modal-content { background-color: #fff; margin: 5% auto; padding: 20px; border-radius: 10px; width: 90%; max-width: 800px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+input, select { padding: 8px; margin: 8px 0; width: 100%; border-radius: 5px; border: 1px solid #ccc; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+th { background-color: #4CAF50; color: #fff; }
+#rapportResult, #journalContent, #balanceResult, #balanceResultAnnuelle, #dossiersList, #profilsList { padding: 10px; background: #fff; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); margin-top: 10px;}
+canvas { max-width: 100%; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h2>Comptabilité Multi-Dossiers Avancée</h2>
+
+<p id="currentUserDisplay">Aucun utilisateur connecté.</p>
+
+<button onclick="creerUtilisateur()">Créer Profil Utilisateur</button>
+<button onclick="loginUtilisateur()">Connexion Utilisateur</button>
+<button onclick="voirProfils()">Voir Profils Utilisateur</button>
+<button onclick="supprimerProfil()">Supprimer mon profil</button>
+<button onclick="exporterJSON()">Exporter JSON</button>
+<button onclick="importerJSON()">Importer JSON</button>
+<button onclick="sauvegarderDonnees()">Enregistrer maintenant</button>
+<br><br>
+
+<label>Devise principale du dossier: </label>
+<select id="deviseSelect">
+  <option value="CDF">CDF</option>
+  <option value="USD">USD</option>
+  <option value="EUR">EUR</option>
+</select>
+<br><br>
+
+<button onclick="openCreateDossier()">Créer Nouveau Dossier</button>
+<button onclick="openOpenDossier()">Ouvrir Dossier Existants</button>
+<button onclick="voirDossiers()">Voir mes dossiers</button>
+<button onclick="openRecetteModal()">Ajouter Recette</button>
+<button onclick="openDepenseModal()">Ajouter Dépense</button>
+<button onclick="voirJournal()">Voir Journal</button>
+<button onclick="openExcelImportModal()">Importer Journal Excel</button>
+<button onclick="openRapportModal()">Voir Rapport Global</button>
+<button onclick="openBalanceMensuelleModal()">Balance Mensuelle</button>
+<button onclick="openBalanceAnnuelleModal()">Balance Annuelle</button>
+
+<div id="recetteModal" class="modal">
+  <div class="modal-content">
+    <h3>Ajouter Recette</h3>
+    <input type="date" id="dateRecette">
+    <input type="text" id="libelleRecette" placeholder="Libellé">
+    <input type="number" id="montantRecette" placeholder="Montant">
+    <select id="deviseRecette">
+      <option value="CDF">CDF</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+    </select>
+    <input type="number" id="tauxRecette" placeholder="Taux de conversion">
+    <button onclick="ajouterRecette()">Valider</button>
+    <button onclick="closeModal('recetteModal')">Annuler</button>
+  </div>
+</div>
+
+<div id="depenseModal" class="modal">
+  <div class="modal-content">
+    <h3>Ajouter Dépense</h3>
+    <input type="date" id="dateDepense">
+    <input type="text" id="libelleDepense" placeholder="Libellé">
+    <input type="number" id="montantDepense" placeholder="Montant">
+    <select id="deviseDepense">
+      <option value="CDF">CDF</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+    </select>
+    <input type="number" id="tauxDepense" placeholder="Taux de conversion">
+    <button onclick="ajouterDepense()">Valider</button>
+    <button onclick="closeModal('depenseModal')">Annuler</button>
+  </div>
+</div>
+
+<div id="createDossierModal" class="modal">
+  <div class="modal-content">
+    <h3>Créer Nouveau Dossier</h3>
+    <input type="text" id="nomDossier" placeholder="Nom du Dossier">
+    <input type="password" id="mdpDossier" placeholder="Mot de passe du Dossier">
+    <button onclick="creerDossier()">Créer</button>
+    <button onclick="closeModal('createDossierModal')">Annuler</button>
+  </div>
+</div>
+
+<div id="openDossierModal" class="modal">
+  <div class="modal-content">
+    <h3>Ouvrir Dossier</h3>
+    <input type="text" id="openNomDossier" placeholder="Nom du Dossier">
+    <input type="password" id="openMdpDossier" placeholder="Mot de passe du Dossier">
+    <button onclick="ouvrirDossier()">Ouvrir</button>
+    <button onclick="closeModal('openDossierModal')">Annuler</button>
+  </div>
+</div>
+
+<div id="journalModal" class="modal">
+  <div class="modal-content">
+    <h3>Journal des opérations</h3>
+    <label>Année(s) (ex: 2024,2025): <input type="text" id="journalAnnees" oninput="voirJournal()"></label>
+    <label>Devise: 
+      <select id="journalDevise" onchange="voirJournal()">
+        <option value="CDF">CDF</option>
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+      </select>
+    </label>
+    <div id="journalContent"></div>
+    <div id="journalExportContent" style="display:none;"></div>
+    <button onclick="preparerJournalPourPDF()">Exporter Journal PDF</button>
+    <button onclick="exporterJournalExcel()">Exporter Journal Excel</button>
+    <button onclick="closeModal('journalModal')">Fermer</button>
+  </div>
+</div>
+
+<div id="excelImportModal" class="modal">
+  <div class="modal-content">
+    <h3>Importer Journal Excel</h3>
+    <input type="file" id="excelFile" accept=".xls,.xlsx" />
+    <button onclick="importerExcel()">Valider</button>
+    <button onclick="closeModal('excelImportModal')">Annuler</button>
+  </div>
+</div>
+
+<div id="editModal" class="modal">
+  <div class="modal-content">
+    <h3>Modifier la Transaction</h3>
+    <input type="hidden" id="editIndex">
+    <input type="hidden" id="editType">
+    <input type="date" id="editDate">
+    <input type="text" id="editLibelle" placeholder="Libellé">
+    <input type="number" id="editMontant" placeholder="Montant">
+    <select id="editDevise">
+      <option value="CDF">CDF</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+    </select>
+    <input type="number" id="editTaux" placeholder="Taux de conversion">
+    <button onclick="sauvegarderModification()">Valider la modification</button>
+    <button onclick="closeModal('editModal')">Annuler</button>
+  </div>
+</div>
+
+<div id="rapportModal" class="modal">
+  <div class="modal-content">
+    <h3>Rapport Global</h3>
+    <label>Année(s) (ex: 2024,2025): <input type="text" id="rapportAnnees" value="2025"></label>
+    <label>Devise:
+      <select id="deviseRapport">
+        <option value="CDF">CDF</option>
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+      </select>
+    </label>
+    <button onclick="voirRapport()">Voir Rapport</button>
+    <div id="rapportResult"></div>
+    <canvas id="chartRecDep"></canvas>
+    <canvas id="chartSoldeCumulatif"></canvas>
+    <button onclick="exporterRapportPDF()">Exporter Rapport PDF</button>
+    <button onclick="closeModal('rapportModal')">Fermer</button>
+  </div>
+</div>
+
+<div id="balanceModal" class="modal">
+  <div class="modal-content">
+    <h3>Balance Mensuelle</h3>
+    <label>Année: <input type="number" id="anneeBalanceMensuelle"></label>
+    <label>Mois: <input type="number" id="moisBalanceMensuelle" min="1" max="12"></label>
+    <label>Devise(s): 
+      <select id="deviseBalanceMensuelle" multiple onchange="voirBalanceMensuelle()">
+        <option value="CDF">CDF</option>
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+      </select>
+    </label>
+    <button onclick="voirBalanceMensuelle()">Voir Balance</button>
+    <div id="balanceResult"></div>
+    <button onclick="closeModal('balanceModal')">Fermer</button>
+  </div>
+</div>
+
+<div id="balanceAnnuelleModal" class="modal">
+  <div class="modal-content">
+    <h3>Balance Annuelle</h3>
+    <label>Année(s) (ex: 2024,2025): <input type="text" id="anneeBalanceAnnuelles"></label>
+    <label>Devise(s): 
+      <select id="deviseBalanceAnnuelle" multiple onchange="voirBalanceAnnuelle()">
+        <option value="CDF">CDF</option>
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+      </select>
+    </label>
+    <button onclick="voirBalanceAnnuelle()">Voir Balance</button>
+    <div id="balanceResultAnnuelle"></div>
+    <button onclick="exporterBalanceAnnuellePDF()">Exporter Balance Annuelle PDF</button>
+    <button onclick="closeModal('balanceAnnuelleModal')">Fermer</button>
+  </div>
+</div>
+
+<div id="dossiersModal" class="modal">
+  <div class="modal-content">
+    <h3>Mes Dossiers</h3>
+    <div id="dossiersList"></div>
+    <button onclick="closeModal('dossiersModal')">Fermer</button>
+  </div>
+</div>
+
+<div id="profilsModal" class="modal">
+  <div class="modal-content">
+    <h3>Profils Utilisateur</h3>
+    <div id="profilsList"></div>
+    <button onclick="closeModal('profilsModal')">Fermer</button>
+  </div>
+</div>
+
+<div id="passwordRecoveryModal" class="modal">
+  <div class="modal-content">
+    <h3>Récupération de mot de passe</h3>
+    <input type="text" id="recoveryUsername" placeholder="Nom d'utilisateur">
+    <p id="securityQuestion"></p>
+    <input type="text" id="securityAnswer" placeholder="Votre réponse">
+    <button onclick="recupererMotDePasse()">Valider</button>
+    <button onclick="closeModal('passwordRecoveryModal')">Annuler</button>
+  </div>
+</div>
+
+<script>
+// ===== Variables =====
+let utilisateurs = {};
+let currentUser = null;
+let currentDossier = null;
+window.onload = chargerDonnees;
+
+// ===== Sauvegarde / Chargement =====
+function sauvegarderDonnees(){
+    localStorage.setItem('donneesComptabilite', JSON.stringify(utilisateurs));
+}
+function chargerDonnees(){
+    const donnees = localStorage.getItem('donneesComptabilite');
+    if(donnees) utilisateurs = JSON.parse(donnees);
+    updateCurrentUserDisplay();
+}
+
+// ===== Utilisateurs =====
+function updateCurrentUserDisplay(){
+    const display = document.getElementById('currentUserDisplay');
+    if (currentUser) {
+        const username = Object.keys(utilisateurs).find(key => utilisateurs[key] === currentUser);
+        display.innerText = `Utilisateur connecté: ${username}`;
+    } else {
+        display.innerText = `Aucun utilisateur connecté.`;
+    }
+}
+
+function creerUtilisateur(){
+    let nom = prompt("Nom:");
+    let postNom = prompt("Post-nom:");
+    let prenom = prompt("Prénom:");
+    let username = prompt("Nom d'utilisateur (pour la connexion):");
+    let mdp = prompt("Mot de passe:");
+    let question = prompt("Question de sécurité (ex: 'Nom de votre premier animal de compagnie?'):");
+    let reponse = prompt("Réponse à la question de sécurité:");
+
+    if(!nom || !postNom || !prenom || !username || !mdp || !question || !reponse){
+        alert("Remplir tous les champs !");
+        return;
+    }
+    if(utilisateurs[username]){
+        alert("Nom d'utilisateur existe déjà !");
+        return;
+    }
+    utilisateurs[username] = { nom, postNom, prenom, mdp, question, reponse, dossiers: {} };
+    sauvegarderDonnees();
+    alert(`Utilisateur ${username} créé !`);
+}
+
+function loginUtilisateur(){
+    let username = prompt("Nom d'utilisateur:");
+    let mdp = prompt("Mot de passe:");
+    if(!username || !mdp){ alert("Remplir tous les champs !"); return; }
+    if(!utilisateurs[username] || utilisateurs[username].mdp!==mdp){
+        alert("Nom d'utilisateur ou mot de passe incorrect !");
+        let forgetPassword = confirm("Voulez-vous récupérer votre mot de passe ?");
+        if (forgetPassword) {
+            openPasswordRecovery();
+        }
+        return;
+    }
+    currentUser = utilisateurs[username];
+    alert(`Bienvenue ${currentUser.prenom} !`);
+    updateCurrentUserDisplay();
+}
+
+function voirProfils(){
+    if(Object.keys(utilisateurs).length===0){
+        alert("Aucun utilisateur n'est enregistré.");
+        return;
+    }
+    const profilsList = document.getElementById('profilsList');
+    profilsList.innerHTML = '';
+    
+    Object.keys(utilisateurs).forEach(username => {
+        const div = document.createElement('div');
+        div.innerHTML = `
+            <p><strong>Nom d'utilisateur:</strong> ${username}</p>
+            <p>Nom complet: ${utilisateurs[username].nom} ${utilisateurs[username].postNom} ${utilisateurs[username].prenom}</p>
+            <hr>
+        `;
+        profilsList.appendChild(div);
+    });
+
+    openModal('profilsModal');
+}
+
+function supprimerProfil(){
+    if (!currentUser) {
+        alert("Aucun utilisateur n'est connecté.");
+        return;
+    }
+    const username = Object.keys(utilisateurs).find(key => utilisateurs[key] === currentUser);
+    if (confirm(`Voulez-vous vraiment supprimer votre profil "${username}" et toutes ses données ?`)) {
+        delete utilisateurs[username];
+        currentUser = null;
+        currentDossier = null;
+        sauvegarderDonnees();
+        alert("Profil supprimé.");
+        updateCurrentUserDisplay();
+    }
+}
+
+function openPasswordRecovery(){
+    let username = prompt("Entrez votre nom d'utilisateur pour récupérer votre mot de passe:");
+    if (!username) return;
+    if (!utilisateurs[username]) {
+        alert("Nom d'utilisateur introuvable.");
+        return;
+    }
+    document.getElementById('recoveryUsername').value = username;
+    document.getElementById('securityQuestion').innerText = utilisateurs[username].question;
+    openModal('passwordRecoveryModal');
+}
+
+function recupererMotDePasse(){
+    let username = document.getElementById('recoveryUsername').value;
+    let reponse = document.getElementById('securityAnswer').value;
+
+    if (!utilisateurs[username] || utilisateurs[username].reponse !== reponse) {
+        alert("Réponse incorrecte.");
+        return;
+    }
+    
+    alert(`Votre mot de passe est: ${utilisateurs[username].mdp}`);
+    closeModal('passwordRecoveryModal');
+}
+
+// ===== Dossiers =====
+function openCreateDossier(){
+    if (!currentUser) { alert("Veuillez vous connecter pour créer un dossier."); return; }
+    document.getElementById('createDossierModal').style.display='block';
+}
+
+function openOpenDossier(){
+    if (!currentUser) { alert("Veuillez vous connecter pour ouvrir un dossier."); return; }
+    document.getElementById('openDossierModal').style.display='block';
+}
+
+function creerDossier(){
+    let nom = document.getElementById('nomDossier').value;
+    let mdp = document.getElementById('mdpDossier').value;
+    if(!nom || !mdp){ alert("Remplir tous les champs !"); return; }
+    if(!currentUser){ alert("Aucun utilisateur connecté !"); return; }
+    if(currentUser.dossiers[nom]){ alert("Dossier existe déjà !"); return; }
+    currentUser.dossiers[nom] = { mdp: mdp, recettes: [], depenses: [] };
+    currentDossier = currentUser.dossiers[nom];
+    sauvegarderDonnees();
+    alert(`Dossier ${nom} créé et ouvert !`);
+    closeModal('createDossierModal');
+}
+
+function ouvrirDossier(nomDossier = null, mdpDossier = null){
+    let nom, mdp;
+    if (nomDossier && mdpDossier) {
+        nom = nomDossier;
+        mdp = mdpDossier;
+    } else {
+        nom = document.getElementById('openNomDossier').value;
+        mdp = document.getElementById('openMdpDossier').value;
+    }
+    
+    if(!currentUser || !currentUser.dossiers[nom]){ alert("Dossier inexistant !"); return; }
+    if(currentUser.dossiers[nom].mdp!==mdp){ alert("Mot de passe incorrect !"); return; }
+    currentDossier = currentUser.dossiers[nom];
+    alert(`Dossier ${nom} ouvert !`);
+    closeModal('openDossierModal');
+}
+
+function voirDossiers(){
+    if (!currentUser) {
+        alert("Veuillez vous connecter pour voir vos dossiers.");
+        return;
+    }
+    const dossiersList = document.getElementById('dossiersList');
+    dossiersList.innerHTML = '';
+    
+    const dossierNames = Object.keys(currentUser.dossiers);
+    if (dossierNames.length === 0) {
+        dossiersList.innerHTML = '<p>Vous n\'avez aucun dossier.</p>';
+        openModal('dossiersModal');
+        return;
+    }
+
+    dossierNames.forEach(nom => {
+        const div = document.createElement('div');
+        div.innerHTML = `
+            <p>${nom}</p>
+            <button onclick="ouvrirDossier('${nom}', prompt('Entrez le mot de passe pour le dossier ${nom}:'))">Ouvrir</button>
+            <button onclick="supprimerDossier('${nom}')">Supprimer</button>
+            <hr>
+        `;
+        dossiersList.appendChild(div);
+    });
+    openModal('dossiersModal');
+}
+
+function supprimerDossier(nomDossier){
+    if (!currentUser) return;
+    if (confirm(`Voulez-vous vraiment supprimer le dossier "${nomDossier}"?`)) {
+        delete currentUser.dossiers[nomDossier];
+        if (currentDossier && Object.keys(currentUser.dossiers).find(key => currentUser.dossiers[key] === currentDossier) === nomDossier) {
+            currentDossier = null;
+        }
+        sauvegarderDonnees();
+        alert(`Dossier "${nomDossier}" supprimé.`);
+        voirDossiers();
+    }
+}
+
+// ===== Recettes & Dépenses =====
+function openRecetteModal(){
+    if (!currentDossier) { alert("Veuillez ouvrir un dossier pour ajouter une transaction."); return; }
+    document.getElementById('recetteModal').style.display='block';
+}
+function openDepenseModal(){
+    if (!currentDossier) { alert("Veuillez ouvrir un dossier pour ajouter une transaction."); return; }
+    document.getElementById('depenseModal').style.display='block';
+}
+
+function ajouterRecette(){
+    if(!currentDossier){ alert("Ouvrir un dossier !"); return; }
+    let date = document.getElementById('dateRecette').value;
+    let lib = document.getElementById('libelleRecette').value;
+    let montant = parseFloat(document.getElementById('montantRecette').value);
+    let devise = document.getElementById('deviseRecette').value;
+    let taux = parseFloat(document.getElementById('tauxRecette').value);
+    if(!date || !lib || !montant || !devise || !taux){ alert("Remplir tous les champs !"); return; }
+    currentDossier.recettes.push({date, lib, montant, devise, taux});
+    sauvegarderDonnees();
+    closeModal('recetteModal');
+    alert("Recette ajoutée !");
+}
+
+function ajouterDepense(){
+    if(!currentDossier){ alert("Ouvrir un dossier !"); return; }
+    let date = document.getElementById('dateDepense').value;
+    let lib = document.getElementById('libelleDepense').value;
+    let montant = parseFloat(document.getElementById('montantDepense').value);
+    let devise = document.getElementById('deviseDepense').value;
+    let taux = parseFloat(document.getElementById('tauxDepense').value);
+    if(!date || !lib || !montant || !devise || !taux){ alert("Remplir tous les champs !"); return; }
+    currentDossier.depenses.push({date, lib, montant, devise, taux});
+    sauvegarderDonnees();
+    closeModal('depenseModal');
+    alert("Dépense ajoutée !");
+}
+
+// ===== Journal =====
+function voirJournal(){
+    if(!currentDossier){ alert("Ouvrir un dossier !"); return; }
+    let anneesInput = document.getElementById('journalAnnees').value;
+    let annees = anneesInput.split(',').map(a => a.trim()).filter(a => a !== '');
+    let devise = document.getElementById('journalDevise').value;
+    
+    let content = "<table><tr><th>Type</th><th>Date</th><th>Libellé</th><th>Montant</th><th>Devise</th><th>Actions</th></tr>";
+    let transactions = [];
+    
+    let allTransactions = [...currentDossier.recettes.map(r => ({...r, type: 'Recette'})), ...currentDossier.depenses.map(d => ({...d, type: 'Dépense'}))];
+
+    if (annees.length > 0) {
+        allTransactions.forEach((tr, i) => { 
+            let anneeTr = tr.date.substring(0, 4);
+            if (annees.includes(anneeTr)) { 
+                transactions.push({...tr, index: i}); 
+            }
+        });
+    } else {
+        transactions = allTransactions.map((tr, i) => ({...tr, index: i}));
+    }
+
+    transactions.sort((a,b)=> new Date(a.date)-new Date(b.date));
+    transactions.forEach(tr=>{
+        let affichageMontant = tr.devise===devise ? tr.montant : (tr.montant*tr.taux).toFixed(2);
+        content += `<tr>
+            <td>${tr.type}</td>
+            <td>${tr.date}</td>
+            <td>${tr.lib}</td>
+            <td>${affichageMontant}</td>
+            <td>${tr.devise}</td>
+            <td>
+                <button onclick="modifierTransaction('${tr.type}',${tr.index})">Modifier</button>
+                <button onclick="supprimerTransaction('${tr.type}',${tr.index})">Supprimer</button>
+            </td>
+        </tr>`;
+    });
+    content += "</table>";
+    document.getElementById('journalContent').innerHTML = content;
+    openModal('journalModal');
+}
+
+// Fonction pour préparer le journal pour l'exportation PDF (avec autotable)
+function preparerJournalPourPDF(){
+    let anneesInput = document.getElementById('journalAnnees').value;
+    let annees = anneesInput.split(',').map(a => a.trim()).filter(a => a !== '');
+    let devise = document.getElementById('journalDevise').value;
+    
+    let allTransactions = [...currentDossier.recettes.map(r => ({...r, type: 'Recette'})), ...currentDossier.depenses.map(d => ({...d, type: 'Dépense'}))];
+    let transactions = [];
+
+    if (annees.length > 0) {
+        allTransactions.forEach((tr, i) => { 
+            let anneeTr = tr.date.substring(0, 4);
+            if (annees.includes(anneeTr)) { 
+                transactions.push({...tr, index: i}); 
+            }
+        });
+    } else {
+        transactions = allTransactions.map((tr, i) => ({...tr, index: i}));
+    }
+    
+    transactions.sort((a,b)=> new Date(a.date)-new Date(b.date));
+
+    const doc = new jspdf.jsPDF();
+    const headers = [['Type', 'Date', 'Libellé', 'Montant', 'Devise', 'Cumul']];
+    let cumul = 0;
+    const data = transactions.map(tr => {
+        let affichageMontant = tr.devise === devise ? tr.montant : (tr.montant * tr.taux);
+        if (tr.type === 'Recette') {
+            cumul += affichageMontant;
+        } else {
+            cumul -= affichageMontant;
+        }
+        return [tr.type, tr.date, tr.lib, affichageMontant.toFixed(2), tr.devise, cumul.toFixed(2)];
+    });
+
+    doc.text(`Journal des opérations - Années ${annees.join(', ')} (${devise})`, 14, 20);
+
+    doc.autoTable({
+        startY: 30,
+        head: headers,
+        body: data,
+        theme: 'striped',
+        headStyles: { fillColor: [76, 175, 80] },
+        showHeader: 'firstPage',
+        columnStyles: {
+            0: { cellWidth: 20 },
+            1: { cellWidth: 25 },
+            2: { cellWidth: 50 },
+            3: { cellWidth: 25 },
+            4: { cellWidth: 20 },
+            5: { cellWidth: 25 }
+        }
+    });
+
+    doc.save(`journal_${annees.join('_')}.pdf`);
+}
+
+// ===== Exportation Excel =====
+function exporterJournalExcel() {
+  let anneesInput = document.getElementById('journalAnnees').value;
+  let annees = anneesInput.split(',').map(a => a.trim()).filter(a => a !== '');
+  let devise = document.getElementById('journalDevise').value;
+  
+  let allTransactions = [...currentDossier.recettes.map(r => ({...r, type: 'Recette'})), ...currentDossier.depenses.map(d => ({...d, type: 'Dépense'}))];
+  let transactions = [];
+
+  if (annees.length > 0) {
+      allTransactions.forEach((tr, i) => { 
+          let anneeTr = tr.date.substring(0, 4);
+          if (annees.includes(anneeTr)) { 
+              transactions.push({...tr, index: i}); 
+          }
+      });
+  } else {
+      transactions = allTransactions.map((tr, i) => ({...tr, index: i}));
+  }
+
+  transactions.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+  const data = transactions.map(tr => {
+    let montantConverti = tr.devise === devise ? tr.montant : (tr.montant * tr.taux);
+    return {
+      Type: tr.type,
+      Date: tr.date,
+      Libellé: tr.lib,
+      Montant: montantConverti.toFixed(2),
+      Devise: devise,
+      Taux: tr.taux,
+    };
+  });
+  
+  const ws = XLSX.utils.json_to_sheet(data);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Journal");
+
+  const anneeString = annees.length > 0 ? `_${annees.join('_')}` : '';
+  XLSX.writeFile(wb, `journal_des_operations${anneeString}.xlsx`);
+}
+
+// ===== Importation Excel =====
+function openExcelImportModal() {
+  document.getElementById('excelImportModal').style.display = 'block';
+}
+
+function importerExcel() {
+  const file = document.getElementById('excelFile').files[0];
+  if (!file) {
+    alert("Veuillez choisir un fichier.");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const data = new Uint8Array(e.target.result);
+    const workbook = XLSX.read(data, { type: 'array' });
+    const sheetName = workbook.SheetNames[0];
+    const worksheet = workbook.Sheets[sheetName];
+    const json = XLSX.utils.sheet_to_json(worksheet);
+
+    if (!currentDossier) {
+      alert("Aucun dossier ouvert. Créez-en un ou ouvrez-en un.");
+      return;
+    }
+    
+    // Parcourir les lignes du fichier Excel
+    json.forEach(row => {
+      // Assurez-vous que les colonnes dans votre fichier Excel correspondent à ces noms
+      // Colonnes attendues : "Date", "Libelle", "Montant", "Devise", "Type", "Taux"
+      if (row.Type && row.Date && row.Libelle && row.Montant && row.Devise && row.Taux) {
+        const transaction = {
+          date: new Date((row.Date - (25567 + 2)) * 86400 * 1000).toISOString().slice(0,10), // Conversion de la date
+          lib: row.Libelle,
+          montant: parseFloat(row.Montant),
+          devise: row.Devise,
+          taux: parseFloat(row.Taux)
+        };
+        if (row.Type.toLowerCase() === 'recette') {
+          currentDossier.recettes.push(transaction);
+        } else if (row.Type.toLowerCase() === 'depense') {
+          currentDossier.depenses.push(transaction);
+        }
+      }
+    });
+
+    sauvegarderDonnees();
+    closeModal('excelImportModal');
+    alert("Données importées avec succès !");
+    voirJournal();
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+// ===== Modifier / Supprimer =====
+function modifierTransaction(type,index){
+    let tr = type==='Recette' ? currentDossier.recettes[index] : currentDossier.depenses[index];
+    document.getElementById('editIndex').value=index;
+    document.getElementById('editType').value=type;
+    document.getElementById('editDate').value=tr.date;
+    document.getElementById('editLibelle').value=tr.lib;
+    document.getElementById('editMontant').value=tr.montant;
+    document.getElementById('editDevise').value=tr.devise;
+    document.getElementById('editTaux').value=tr.taux;
+    openModal('editModal');
+}
+
+function sauvegarderModification(){
+    let index = parseInt(document.getElementById('editIndex').value);
+    let type = document.getElementById('editType').value;
+    let tr = type==='Recette' ? currentDossier.recettes[index] : currentDossier.depenses[index];
+    tr.date = document.getElementById('editDate').value;
+    tr.lib = document.getElementById('editLibelle').value;
+    tr.montant = parseFloat(document.getElementById('editMontant').value);
+    tr.devise = document.getElementById('editDevise').value;
+    tr.taux = parseFloat(document.getElementById('editTaux').value);
+    sauvegarderDonnees();
+    closeModal('editModal');
+    voirJournal();
+}
+
+// ===== Supprimer =====
+function supprimerTransaction(type,index){
+    if(!confirm("Voulez-vous vraiment supprimer ?")) return;
+    if(type==='Recette') currentDossier.recettes.splice(index,1);
+    else currentDossier.depenses.splice(index,1);
+    sauvegarderDonnees();
+    voirJournal();
+}
+
+// ===== Rapports & Graphiques =====
+function openRapportModal(){
+    if (!currentDossier) { alert("Veuillez ouvrir un dossier pour voir les rapports."); return; }
+    openModal('rapportModal');
+}
+function voirRapport(){
+    if(!currentDossier){ alert("Ouvrir un dossier !"); return; }
+    let anneesInput = document.getElementById('rapportAnnees').value;
+    let annees = anneesInput.split(',').map(a => a.trim()).filter(a => a !== '');
+    if (annees.length === 0) {
+        alert("Veuillez entrer au moins une année.");
+        return;
+    }
+    
+    let devise = document.getElementById('deviseRapport').value;
+    let recettes = currentDossier.recettes.filter(r => annees.includes(r.date.substring(0, 4)));
+    let depenses = currentDossier.depenses.filter(d => annees.includes(d.date.substring(0, 4)));
+
+    let totalRecettes = recettes.reduce((a,r) => a + r.montant * (r.devise === devise ? 1 : r.taux), 0);
+    let totalDepenses = depenses.reduce((a,d) => a + d.montant * (d.devise === devise ? 1 : d.taux), 0);
+    let solde = totalRecettes - totalDepenses;
+
+    document.getElementById('rapportResult').innerHTML = `
+        <p>Total Recettes (${devise}): ${totalRecettes.toFixed(2)}</p>
+        <p>Total Dépenses (${devise}): ${totalDepenses.toFixed(2)}</p>
+        <p>Solde (${devise}): ${solde.toFixed(2)}</p>
+    `;
+    genererGraphiques(recettes, depenses, annees, devise);
+}
+
+function exporterRapportPDF(){
+    let anneesInput = document.getElementById('rapportAnnees').value;
+    let annees = anneesInput.split(',').map(a => a.trim()).filter(a => a !== '');
+    let devise = document.getElementById('deviseRapport').value;
+
+    if (annees.length === 0) {
+        alert("Veuillez entrer au moins une année.");
+        return;
+    }
+    
+    let doc = new jspdf.jsPDF();
+    let y = 20;
+
+    doc.text(`Rapport Global Années: ${annees.join(', ')}`, 14, y);
+    y += 10;
+    
+    annees.forEach(annee => {
+        let recettes = currentDossier.recettes.filter(r => r.date.startsWith(annee));
+        let depenses = currentDossier.depenses.filter(d => d.date.startsWith(annee));
+        
+        let totalRecettes = recettes.reduce((a,r) => a + r.montant * (r.devise === devise ? 1 : r.taux), 0);
+        let totalDepenses = depenses.reduce((a,d) => a + d.montant * (d.devise === devise ? 1 : d.taux), 0);
+        let solde = totalRecettes - totalDepenses;
+
+        doc.text(`--- Année ${annee} en ${devise} ---`, 14, y);
+        y += 10;
+        doc.text(`Total Recettes: ${totalRecettes.toFixed(2)}`, 14, y);
+        y += 7;
+        doc.text(`Total Dépenses: ${totalDepenses.toFixed(2)}`, 14, y);
+        y += 7;
+        doc.text(`Solde: ${solde.toFixed(2)}`, 14, y);
+        y += 15;
+    });
+
+    doc.save(`rapport_${annees.join('_')}.pdf`);
+}
+
+// ===== Graphiques =====
+function genererGraphiques(recettes,depenses,annee,devise){
+    let moisLabels = ["Jan","Fév","Mar","Avr","Mai","Jun","Jul","Aoû","Sep","Oct","Nov","Déc"];
+    let recParMois = Array(12).fill(0);
+    let depParMois = Array(12).fill(0);
+    recettes.forEach(r=>{ let m = new Date(r.date).getMonth(); recParMois[m]+=r.montant*(r.devise===devise?1:r.taux); });
+    depenses.forEach(d=>{ let m = new Date(d.date).getMonth(); depParMois[m]+=d.montant*(d.devise===devise?1:d.taux); });
+    let soldeCumul = recParMois.map((r,i)=> r - depParMois[i]);
+    for(let i=1;i<12;i++) soldeCumul[i] += soldeCumul[i-1];
+
+    // Bar Chart Recettes vs Dépenses
+    let ctx1 = document.getElementById('chartRecDep').getContext('2d');
+    if(window.chartRecDep) window.chartRecDep.destroy();
+    window.chartRecDep = new Chart(ctx1,{ type:'bar', data:{ labels:moisLabels, datasets:[
+        {label:'Recettes', data:recParMois, backgroundColor:'green'},
+        {label:'Dépenses', data:depParMois, backgroundColor:'red'}
+    ]}, options:{ responsive:true }} );
+
+    // Line Chart Solde Cumulatif
+    let ctx2 = document.getElementById('chartSoldeCumulatif').getContext('2d');
+    if(window.chartSoldeCumulatif) window.chartSoldeCumulatif.destroy();
+    window.chartSoldeCumulatif = new Chart(ctx2,{ type:'line', data:{ labels:moisLabels, datasets:[
+        {label:'Solde Cumulatif', data:soldeCumul, borderColor:'blue', fill:false, tension:0.3}
+    ]}, options:{ responsive:true }} );
+}
+
+// ===== Balance Mensuelle =====
+function openBalanceMensuelleModal(){
+    if (!currentDossier) { alert("Veuillez ouvrir un dossier pour voir les balances."); return; }
+    voirBalanceMensuelle();
+    openModal('balanceModal');
+}
+function voirBalanceMensuelle(){
+    let annee = document.getElementById('anneeBalanceMensuelle').value;
+    let mois = parseInt(document.getElementById('moisBalanceMensuelle').value)-1;
+    let selectedDevises = Array.from(document.getElementById('deviseBalanceMensuelle').selectedOptions).map(option => option.value);
+    
+    if (selectedDevises.length === 0) {
+        document.getElementById('balanceResult').innerHTML = '<p>Veuillez sélectionner au moins une devise.</p>';
+        return;
+    }
+
+    let resultHTML = '';
+    selectedDevises.forEach(devise => {
+        let recettes = currentDossier.recettes.filter(r=>new Date(r.date).getFullYear()==annee && new Date(r.date).getMonth()==mois);
+        let depenses = currentDossier.depenses.filter(d=>new Date(d.date).getFullYear()==annee && new Date(d.date).getMonth()==mois);
+        let totalRecettes = recettes.reduce((a,r)=>a+r.montant*(r.devise===devise?1:r.taux),0);
+        let totalDepenses = depenses.reduce((a,d)=>a+d.montant*(d.devise===devise?1:d.taux),0);
+        resultHTML += `<hr><h4>Balance en ${devise}</h4><p>Total Recettes: ${totalRecettes.toFixed(2)} ${devise}</p><p>Total Dépenses: ${totalDepenses.toFixed(2)} ${devise}</p><p>Solde: ${(totalRecettes-totalDepenses).toFixed(2)} ${devise}</p>`;
+    });
+
+    document.getElementById('balanceResult').innerHTML = resultHTML;
+}
+
+// ===== Balance Annuelle =====
+function openBalanceAnnuelleModal(){
+    if (!currentDossier) { alert("Veuillez ouvrir un dossier pour voir les balances."); return; }
+    voirBalanceAnnuelle();
+    openModal('balanceAnnuelleModal'); 
+}
+function voirBalanceAnnuelle(){
+    let anneesInput = document.getElementById('anneeBalanceAnnuelles').value;
+    let annees = anneesInput.split(',').map(a => a.trim()).filter(a => a !== '');
+    let selectedDevises = Array.from(document.getElementById('deviseBalanceAnnuelle').selectedOptions).map(option => option.value);
+
+    if (annees.length === 0 || selectedDevises.length === 0) {
+        document.getElementById('balanceResultAnnuelle').innerHTML = '<p>Veuillez entrer au moins une année et sélectionner au moins une devise.</p>';
+        return;
+    }
+
+    let resultHTML = '';
+    selectedDevises.forEach(devise => {
+        resultHTML += `<hr><h4>Balance en ${devise}</h4>`;
+        annees.forEach(annee => {
+            let recettes = currentDossier.recettes.filter(r => r.date.startsWith(annee));
+            let depenses = currentDossier.depenses.filter(d => d.date.startsWith(annee));
+            let totalRecettes = recettes.reduce((a,r) => a + r.montant * (r.devise === devise ? 1 : r.taux), 0);
+            let totalDepenses = depenses.reduce((a,d) => a + d.montant * (d.devise === devise ? 1 : d.taux), 0);
+            let solde = totalRecettes - totalDepenses;
+            resultHTML += `<p>Année ${annee}: Recettes: ${totalRecettes.toFixed(2)}, Dépenses: ${totalDepenses.toFixed(2)}, Solde: ${solde.toFixed(2)}</p>`;
+        });
+    });
+
+    document.getElementById('balanceResultAnnuelle').innerHTML = resultHTML;
+}
+
+function exporterBalanceAnnuellePDF(){
+    let anneesInput = document.getElementById('anneeBalanceAnnuelles').value;
+    let annees = anneesInput.split(',').map(a => a.trim()).filter(a => a !== '');
+    let selectedDevises = Array.from(document.getElementById('deviseBalanceAnnuelle').selectedOptions).map(option => option.value);
+
+    if (annees.length === 0 || selectedDevises.length === 0) {
+        alert("Veuillez entrer au moins une année et sélectionner au moins une devise.");
+        return;
+    }
+
+    let doc = new jspdf.jsPDF();
+    let y = 20;
+
+    doc.text(`Balance Annuelle - Années: ${annees.join(', ')}`, 14, y);
+    y += 10;
+    
+    selectedDevises.forEach(devise => {
+        doc.text(`--- Balance en ${devise} ---`, 14, y);
+        y += 10;
+        
+        let data = [];
+        annees.forEach(annee => {
+            let recettes = currentDossier.recettes.filter(r => r.date.startsWith(annee));
+            let depenses = currentDossier.depenses.filter(d => d.date.startsWith(annee));
+            let totalRecettes = recettes.reduce((a,r) => a + r.montant * (r.devise === devise ? 1 : r.taux), 0);
+            let totalDepenses = depenses.reduce((a,d) => a + d.montant * (d.devise === devise ? 1 : d.taux), 0);
+            let solde = totalRecettes - totalDepenses;
+            data.push([annee, totalRecettes.toFixed(2), totalDepenses.toFixed(2), solde.toFixed(2)]);
+        });
+
+        doc.autoTable({
+            startY: y,
+            head: [['Année', 'Recettes', 'Dépenses', 'Solde']],
+            body: data,
+            theme: 'striped',
+            headStyles: { fillColor: [76, 175, 80] },
+        });
+
+        y = doc.autoTable.previous.finalY + 15;
+    });
+
+    doc.save(`balance_annuelle_${annees.join('_')}.pdf`);
+}
+
+// ===== JSON Import/Export =====
+function exporterJSON(){
+    const dataStr = JSON.stringify(utilisateurs, null, 2);
+    const blob = new Blob([dataStr], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href=url;
+    a.download="donnees_comptabilite.json";
+    a.click();
+    URL.revokeObjectURL(url);
+}
+function importerJSON(){
+    let input = document.createElement('input');
+    input.type='file';
+    input.accept='application/json';
+    input.onchange=e=>{
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        reader.onload = event=>{
+            utilisateurs = JSON.parse(event.target.result);
+            sauvegarderDonnees();
+            alert("JSON importé !");
+            updateCurrentUserDisplay();
+        }
+        reader.readAsText(file);
+    };
+    input.click();
+}
+
+// ===== PDF =====
+async function exportPDFDesign(elementId, filename){
+    alert("Cette fonction a été remplacée. Veuillez utiliser les nouvelles fonctions d'exportation de journal et de rapport.");
+}
+
+// ===== Modals =====
+function openModal(id){ document.getElementById(id).style.display='block'; }
+function closeModal(id){ document.getElementById(id).style.display='none'; }
+window.onclick = function(event){
+    document.querySelectorAll('.modal').forEach(mod=>{
+        if(event.target==mod) mod.style.display='none';
+    });
+}
+</script>
+
+</body>
+</html>
